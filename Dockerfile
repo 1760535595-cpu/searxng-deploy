@@ -1,19 +1,21 @@
-# SearXNG Dockerfile - Simplified deployment
-# Based on official dist.dockerfile
-
+# SearXNG Dockerfile - Fixed for Railway
 FROM ghcr.io/searxng/searxng:latest
 
 # Environment
-ENV SEARXNG_BASE_URL=http://localhost:8080/
-ENV SEARXNG_SECRET=change-this-secret-in-production
+ENV SEARXNG_BASE_URL=https://searxng-deploy.railway.app/
+ENV SEARXNG_SECRET=change-this-to-a-random-secret
 ENV SEARXNG_IMAGE_PROXY=true
 
-# Expose port
-EXPOSE 8080
+# Bind to 0.0.0.0:80 (Railway expects port 80)
+ENV PORT=80
+ENV SEARXNG_PORT=80
+
+# Expose port 80
+EXPOSE 80
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1
+    CMD wget --no-verbose --tries=1 --spider http://localhost/ || exit 1
 
-# Start
+# Start with port 80
 CMD ["searxng-web"]
