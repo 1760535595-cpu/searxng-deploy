@@ -1,0 +1,10 @@
+[metadata]
+name = "searxng"
+version = 1
+
+[build]
+dockerfile = "Dockerfile"
+
+[deploy]
+region = "auto"
+restart = "always"

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: searxng
+    env: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: SEARXNG_BASE_URL
+        fromService: WEB_SERVICE_URL
+      - key: SEARXNG_SECRET
+        generateValue: true

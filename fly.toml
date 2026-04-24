@@ -1,0 +1,27 @@
+app = "searxng"
+kill_signal = "SIGINT"
+kill_timeout = 5
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  SEARXNG_BASE_URL = "https://searxng.fly.dev"
+
+[[services]]
+  internal_port = 8080
+  protocol = "http"
+
+  [services.concurrency]
+    hard_limit = 25
+    soft_limit = 20
+
+  [[services.ports]]
+    handlers = ["http"]
+    port = 80
+
+  [[services.checks]]
+    path = "/"
+    interval = 10
+    timeout = 5
+    restart_limit = 3
