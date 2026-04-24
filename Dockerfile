@@ -6,16 +6,15 @@ ENV SEARXNG_BASE_URL=https://searxng-deploy.railway.app/
 ENV SEARXNG_SECRET=change-this-to-a-random-secret
 ENV SEARXNG_IMAGE_PROXY=true
 
-# Bind to 0.0.0.0:80 (Railway expects port 80)
-ENV PORT=80
-ENV SEARXNG_PORT=80
+# Let Railway set PORT dynamically, SearXNG uses 8080 internally
+ENV SEARXNG_PORT=8080
 
-# Expose port 80
-EXPOSE 80
+# Expose internal port
+EXPOSE 8080
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
     CMD wget --no-verbose --tries=1 --spider http://localhost/ || exit 1
 
-# Start with port 80
+# Start SearXNG
 CMD ["searxng-web"]
